@@ -16,9 +16,8 @@ See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for phase progress and [AGENT
 
 ## Phase 01 foundation
 
-Every day is Day One. Everything in one place.
-
-The implemented application is a temporary development screen only. Activity
+Development now opens the Phase 02B design-system showcase. Production retains
+the Phase 01 temporary foundation screen. Activity
 features, offline persistence, authentication, synchronization, mobile and admin
 are planned, not functional. There is no live backend or deployment.
 
@@ -61,9 +60,9 @@ keys or secrets. Root environment files are not loaded by the web app. Restart
 Vite after changing configuration. Runtime validation and Supabase initialization
 are deferred until the backend phase.
 
-Only `apps/web` is an active npm workspace. Future directories contain README
-placeholders without manifests or installed dependencies. Shared packages will
-use `@deone/*` public exports and explicit workspace dependencies.
+`apps/web` and `packages/design-tokens` are active npm workspaces. Other future
+directories remain README placeholders. Shared packages use `@deone/*` public
+exports and explicit dependencies.
 
 ### Planning documents
 
@@ -73,5 +72,19 @@ use `@deone/*` public exports and explicit workspace dependencies.
 - [Proposed offline and synchronization strategy](docs/SYNC_STRATEGY.md)
 - [Approval-gated roadmap](docs/DEVELOPMENT_ROADMAP.md)
 
-Phase 02 requires separate approval. Do not create a remote, push, provision
-Supabase or deploy as part of this foundation.
+Phase 02B is the approved current scope. Phase 03, remotes, pushes, Supabase and
+deployment require separate approval.
+
+### Phase 02B design system
+
+See [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for tokens, brand assets, components,
+theme architecture and usage. The showcase at http://127.0.0.1:5173 exists only
+in development. All activity data and timers are mock visual interactions; only
+theme preference persists. Production preview intentionally shows the preserved
+foundation screen.
+
+Run `npm run test:browser` in addition to `npm run verify`. Install the free test
+browser once with `npm exec playwright install chromium`; alternatively use the
+installed Chrome with `$env:PLAYWRIGHT_CHANNEL='chrome'` in PowerShell. Tests
+start the development server when necessary. The approved reference snapshot
+remains local, ignored and untouched.

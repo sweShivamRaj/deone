@@ -25,7 +25,8 @@ Avoid circular dependencies and avoid a shared package that re-exports everythin
 | `packages/sync-engine`   | Queue processing, conflict policy and retry orchestration through injected adapters                           |
 | `supabase`               | Future reviewed migrations and privileged server functions                                                    |
 
-All listed shared packages and future apps are documentation-only placeholders.
+Except for the implemented design-tokens package (Phase 02B), listed shared
+packages and future apps remain documentation-only placeholders.
 Do not add them to workspaces until there is real source and a valid manifest.
 
 ## Feature ownership (planned)
@@ -62,3 +63,12 @@ React, DOM, IndexedDB, SQLite, Supabase SDK or native dependencies in core.
 Tests should follow behavior: pure unit tests in shared packages, adapter contract
 tests for storage and sync, and integration/accessibility/browser tests in apps.
 Phase 01 includes only a Node-based render smoke test, not browser automation.
+
+## Implemented in Phase 02B
+
+`@deone/design-tokens` exports portable TypeScript source through its manifest;
+web declares an explicit local dependency. Web-specific CSS mapping, themes and
+components stay in apps/web. The six-section showcase is lazy-loaded only in
+development; production preserves the Phase 01 screen. Mock fixtures are isolated
+under showcase/fixtures. No domain, backend or native implementation was added.
+See DESIGN_SYSTEM.md for detailed interfaces, test results and native limitations.

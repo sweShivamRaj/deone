@@ -23,3 +23,13 @@
 - Treat all `VITE_` configuration as public; privileged administration must be authorized on the server.
 - Clearly distinguish implemented functionality from proposals in documentation.
 - Complete type checking, lint, relevant tests and production build for each implemented phase; document limitations honestly.
+
+## Design system rules added in Phase 02B
+
+- Keep canonical visual values in `@deone/design-tokens`; platform mappings belong in apps.
+- Regenerate `apps/web/src/tokens.css` through `tokens:generate`; do not edit it manually.
+- Preserve original brand assets and the approved white dark-mode wordmark treatment.
+- Keep showcase navigation and mock fixtures development-only; do not promote them into production features.
+- Run `npm run test:browser` for design-system changes alongside root validation.
+- Preserve native controls, unique IDs, modal focus management and reduced-motion support.
+- Keep the approved local design-reference snapshot separate and ignored.

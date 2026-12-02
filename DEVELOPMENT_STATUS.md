@@ -82,6 +82,69 @@
 - Authentication, database schemas, storage adapters, offline loading, synchronization, activities, timers, analytics, mobile and administration remain unimplemented. No live backend, deployment or paid service was introduced.
 - Phase 02 can begin only after explicit approval of its scope.
 
-## Phase 02 and later
+## Phase 02A ? Approved visual reference
 
-Pending separate approval and requirements. No later-phase implementation is authorized.
+**Status:** Approved exported prototype supplied by the user; reviewed for Phase 02B.
+
+**Date inspected:** 2026-12-02
+
+- Reference source, component files, styles, token catalogue, manifests/configuration and original PNG assets are present in design-reference/phase-02.
+- This session did not independently repeat the earlier Google AI Studio approval process. The user's approved source is the visual reference.
+- Reference used React/Tailwind with looser TypeScript settings, hardcoded CSS values, a custom dropdown without complete keyboard handling, dialogs without focus containment, and narrow calendar targets.
+- Reference environment example contained placeholder Gemini and app URL values. No real environment file was found in the exported root. Gemini, Express, dotenv, Motion and AI Studio build configuration were not integrated.
+- Original reference files remain untouched and ignored by Git/tooling. Only reviewed web presentation and two original brand assets were integrated.
+
+## Phase 02B ? Permanent design system
+
+**Status:** Complete within the approved design-system scope.
+
+**Date:** 2026-12-02
+
+### Phase 01 preservation and verification
+
+- Baseline strict typecheck, lint, original smoke test and production build passed before integration.
+- The initial formatting check failed only on newly supplied untracked reference files. Excluding the reference snapshot resolved this without editing it.
+- Preserved React/Vite/Tailwind versions, root validation scripts, strict compiler settings and dependency lockfile.
+- Preserved the original temporary screen as FoundationScreen with its smoke test. Production renders that screen; the showcase is development-only.
+
+### Implemented
+
+- Registered the real @deone/design-tokens workspace, with public source exports, type checking, contrast/serialization tests and an explicit web dependency.
+- Added portable brand/semantic colors, typography, spacing, radii, shadows, glass opacity/blur, motion, responsive breakpoints and component-state values. Web CSS generation and showcase exports use the canonical package.
+- Integrated original app icon and wordmark without modifying the PNGs; SHA-256 matches the reference. Approved white dark-mode wordmark treatment preserved.
+- Added Light/Dark/System themes, early document-head initialization, local persistence, live OS detection, cross-tab listener, blocked-storage fallback and reduced-motion handling.
+- Added reusable controls, activity/task/goal/recurrence cards, circular/linear progress, timer/Deep Focus visuals, weekly selection, calendar, monthly spreadsheet, navigation, dialogs, toasts, empty/loading/error states, analytics and profile specimens.
+- Added a six-section showcase and compact sample Home. Mock fixture data is separate; visual controls use local React state only. No business engine or activity persistence was implemented.
+- Fixed narrow calendar targets using a full-width native date selector below 364px card content width. Weekly/recurring controls wrap instead of overlapping. Wider calendar grids retain 48px day controls.
+- Improved native dropdown keyboard behavior, unique input/gradient IDs, helper/error associations, modal focus containment/restoration, stable toast announcements, focus contrast, and keyboard-accessible scroll regions.
+
+### Files and dependencies
+
+- New: packages/design-tokens manifest, strict config and source/tests; apps/web components/ui, theme adapters and CSS mapping, showcase sections/fixtures, FoundationScreen, generated tokens.css, reference/accessibility CSS, public theme bootstrap and original brand assets, token-generation script, browser tests/config, docs/DESIGN_SYSTEM.md.
+- Modified: root/web manifests and lockfile; entry HTML/App/main/styles and original test import; ESLint and ignore files; README, AGENTS, architecture/stack/test/token-package documentation and this status file.
+- Added runtime packages: lucide-react 0.546.0; Fontsource Variable Inter and Plus Jakarta Sans 5.3.0; local @deone/design-tokens 0.1.0.
+- Added development packages: @playwright/test 1.65.2 and @axe-core/playwright 4.14.1. Browser binaries are a local test cache, not repository dependencies or paid services.
+- npm ls reports a valid dependency tree. npm audit reports zero vulnerabilities as of this verification.
+
+### Actual verification results
+
+- Root npm run verify: passed strict type checking, ESLint without warnings, unit/component tests, production build and formatting.
+- Unit/component tests: 5 web tests in 2 files, including preserved foundation smoke and reusable component contracts; 2 portable token tests. All 7 pass.
+- Browser tests: 13 Playwright tests pass using installed Chrome on Windows. Tests start/reuse the loopback development server.
+- Responsive matrix: all 6 sections at 320, 360, 390, 430, 768, 1024 and 1440px, in light and dark modes: 84 section/viewport/theme checks with no horizontal page overflow. Tracker/code/demo containers intentionally scroll internally.
+- Themes: System tracks emulated OS changes; explicit Dark survives reload; denied local storage remains usable. Early bootstrap implemented. Reduced-motion test observes zero transition duration. Browser-visible brand images load successfully.
+- Accessibility: axe reports zero violations across all 6 sections in both themes at desktop and 320px (24 section/theme/viewport scans). Deep Focus also passes a narrow-view scan. Keyboard tests verify modal focus stays inside, Escape closes, and focus returns to the trigger. No claim of universal WCAG certification.
+- Interactions: checkbox, switch, native select, calendar date, tracker cell, sample task, hydration goal, fullscreen timer, Deep Focus, general modal and sidebar collapse exercised in browser tests.
+- Token contrast tests: text and semantic colors meet 4.5:1 against opaque surface/canvas bases in both modes; white primary labels pass. Browser scans supplement those base-pair calculations.
+- Visual inspection: mobile light and desktop dark sample Home screenshots reviewed. Original logo files verified by hash.
+- Production build: 20 modules; HTML 0.46 kB, CSS 73.32 kB (14.86 kB gzip), JS 219.31 kB (68.62 kB gzip), plus local font files. Output ignored at apps/web/dist.
+- Development: http://127.0.0.1:5173 serves the showcase. Production preview at http://127.0.0.1:4173 returns HTTP 200 and the preserved Phase 01 screen, with no showcase navigation or runtime errors. Built JS inspection confirms showcase sample text/fixtures are absent.
+
+### Git and remaining limits
+
+- Local Git identity is configured. Changes are reviewed and committed locally after verification; retrieve the phase commit with git log -1 --oneline. Nothing is pushed and no deployment is made.
+- Physical devices, Safari/Firefox, assistive-technology sessions, native safe-area rendering and Metro/Expo are not verified. CSS safe-area handling is implemented; browser viewport tests do not substitute for those platform checks.
+- Calendar, timer, tracker, profile and analytics widgets contain demo state. Timer values do not tick; Add Activity demonstrates feedback rather than saving an activity. Only theme preferences persist. Sample dates are fixed fixtures.
+- Translucent/image contrast cannot be proven for arbitrary future compositions; maintain the documented text/surface pairs and retest new combinations.
+- No production auth, backend, database, synchronization, native app, admin portal, production timer engine, paid API or deployment was introduced.
+- Phase 03 is ready for scope review, but is not implemented or authorized. Stop after Phase 02B and await approval.

@@ -29,3 +29,10 @@ Desktop.ini
 *.sqlite3
 *.db
 .cache/
+
+# Original approved design snapshot stays local and unchanged
+design-reference/
+
+# Browser verification artifacts
+playwright-report/
+test-results/

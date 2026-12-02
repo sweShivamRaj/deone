@@ -5,12 +5,23 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/coverage/**', '**/node_modules/**'] },
+  {
+    ignores: [
+      'design-reference/**',
+      '**/dist/**',
+      '**/coverage/**',
+      '**/node_modules/**',
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommended,
   {
-    files: ['**/*.js', '**/*.config.ts'],
+    files: ['**/*.js', '**/*.mjs', '**/*.config.ts'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['apps/web/public/*.js'],
+    languageOptions: { globals: globals.browser },
   },
   {
     files: ['apps/web/src/**/*.{ts,tsx}'],

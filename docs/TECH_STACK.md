@@ -72,3 +72,12 @@ service is installed. Add dependencies only when an approved feature needs them.
 - npm registry metadata (`npm view ... engines peerDependencies`) is the source
   for exact selected package compatibility; manifests and lockfile record what
   was actually installed.
+
+## Phase 02B additions (2026-12-02)
+
+- Active local workspace: `@deone/design-tokens` 0.1.0, public TypeScript source export.
+- Web: `lucide-react` 0.546.0; `@fontsource-variable/inter` and `@fontsource-variable/plus-jakarta-sans` 5.3.0.
+- Development: `@playwright/test` 1.65.2 and `@axe-core/playwright` 4.14.1.
+- Existing strict TypeScript and React/Vite/Tailwind versions retained. No backend dependencies added.
+- `npm ls --depth=0` reports a valid tree; audit reports zero vulnerabilities.
+- Browser checks use installed Chrome; other engines and physical devices are unverified.

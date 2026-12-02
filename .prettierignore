@@ -2,3 +2,10 @@ node_modules/
 dist/
 coverage/
 package-lock.json
+
+# Original approved design snapshot stays local and unchanged
+design-reference/
+
+playwright-report/
+test-results/
+apps/web/src/tokens.css

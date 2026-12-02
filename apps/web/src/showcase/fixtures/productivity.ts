@@ -1,0 +1,52 @@
+export type CellLevel = 'empty' | 'partial' | 'complete' | 'missed' | 'today';
+export const TIMER_PRESETS = [
+  { id: '25', label: '25 min', display: '25:00' },
+  { id: '45', label: '45 min', display: '45:00' },
+  { id: '60', label: '60 min', display: '60:00' },
+];
+export const INITIAL_MONTH_CELLS: CellLevel[] = [
+  'complete',
+  'complete',
+  'partial',
+  'complete',
+  'complete',
+  'missed',
+  'complete',
+  'complete',
+  'complete',
+  'complete',
+  'partial',
+  'complete',
+  'complete',
+  'complete',
+  'missed',
+  'complete',
+  'complete',
+  'partial',
+  'complete',
+  'complete',
+  'complete',
+  'complete',
+  'partial',
+  'today',
+  'empty',
+  'empty',
+  'empty',
+  'empty',
+  'empty',
+  'empty',
+];
+export const CALENDAR_MONTHS = [
+  { year: 2026, month: 10, label: 'November 2026' },
+  { year: 2026, month: 11, label: 'December 2026' },
+  { year: 2027, month: 0, label: 'January 2027' },
+];
+export const WEEKLY_FOCUS_DATA = [
+  { day: 'Mon', mins: 95 },
+  { day: 'Tue', mins: 130 },
+  { day: 'Wed', mins: 112 },
+  { day: 'Thu', mins: 165 },
+  { day: 'Fri', mins: 142 },
+  { day: 'Sat', mins: 84 },
+  { day: 'Sun', mins: 108 },
+];
