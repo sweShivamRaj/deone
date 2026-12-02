@@ -22,7 +22,7 @@ async function navigate(page: import('@playwright/test').Page, index: number) {
 for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
   test(`all sections fit ${width}px in both themes`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/design-system');
     for (const theme of ['light', 'dark']) {
       await page.evaluate((t) => {
         localStorage.setItem('deone-theme-preference', t);
@@ -43,7 +43,7 @@ test('theme persistence, system changes, reduced motion and original assets', as
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/design-system');
   await expect(page.locator('html')).toHaveClass('dark');
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.locator('html')).not.toHaveClass('dark');
@@ -69,7 +69,7 @@ test('theme persistence, system changes, reduced motion and original assets', as
 test('component interactions, native selection and modal keyboard behavior', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/design-system');
   await navigate(page, 2);
   const check = page.getByRole('checkbox').first();
   const before = await check.isChecked();
@@ -100,7 +100,7 @@ test('component interactions, native selection and modal keyboard behavior', asy
 });
 test('axe accessibility on all sections in both themes', async ({ page }) => {
   test.setTimeout(60000);
-  await page.goto('/');
+  await page.goto('/design-system');
   for (const theme of ['light', 'dark']) {
     await page.evaluate(
       (t) => localStorage.setItem('deone-theme-preference', t),
@@ -125,7 +125,7 @@ test('narrow calendar, tracker and sample card interactions', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto('/');
+  await page.goto('/design-system');
   await navigate(page, 2);
   const calendar = page.getByRole('combobox', { name: 'Choose date' });
   await expect(calendar).toBeVisible();
@@ -185,7 +185,7 @@ test('storage denial remains usable and desktop sidebar collapses', async ({
     });
   });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/design-system');
   await page
     .getByRole('group', { name: 'Theme mode selector' })
     .getByRole('button', { name: 'Dark', exact: true })
@@ -206,7 +206,7 @@ test('storage denial remains usable and desktop sidebar collapses', async ({
 test('mobile accessibility and keyboard modal at 320px', async ({ page }) => {
   test.setTimeout(60000);
   await page.setViewportSize({ width: 320, height: 740 });
-  await page.goto('/');
+  await page.goto('/design-system');
   for (const theme of ['light', 'dark']) {
     await page.evaluate(
       (t) => localStorage.setItem('deone-theme-preference', t),

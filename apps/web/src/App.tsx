@@ -1,14 +1,18 @@
 import { lazy, Suspense } from 'react';
-import { FoundationScreen } from './FoundationScreen';
+import { Shell } from './shell/Shell';
+import { ThemeProvider } from './theme/ThemeProvider';
 const Showcase = import.meta.env.DEV
   ? lazy(() => import('./showcase/Showcase'))
   : null;
 export function App() {
-  return Showcase ? (
+  return Showcase &&
+    location.pathname.replace(/\/+$/, '') === '/design-system' ? (
     <Suspense fallback={<main aria-busy="true">Loading deone</main>}>
       <Showcase />
     </Suspense>
   ) : (
-    <FoundationScreen />
+    <ThemeProvider>
+      <Shell />
+    </ThemeProvider>
   );
 }

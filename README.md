@@ -16,8 +16,7 @@ See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for phase progress and [AGENT
 
 ## Phase 01 foundation
 
-Development now opens the Phase 02B design-system showcase. Production retains
-the Phase 01 temporary foundation screen. Activity
+Both development and production open the Phase 03 Home workspace. Activity
 features, offline persistence, authentication, synchronization, mobile and admin
 are planned, not functional. There is no live backend or deployment.
 
@@ -72,16 +71,14 @@ exports and explicit dependencies.
 - [Proposed offline and synchronization strategy](docs/SYNC_STRATEGY.md)
 - [Approval-gated roadmap](docs/DEVELOPMENT_ROADMAP.md)
 
-Phase 02B is the approved current scope. Phase 03, remotes, pushes, Supabase and
-deployment require separate approval.
+Phase 03 implements the application shell. Later phases require separate approval.
 
 ### Phase 02B design system
 
 See [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for tokens, brand assets, components,
-theme architecture and usage. The showcase at http://127.0.0.1:5173 exists only
-in development. All activity data and timers are mock visual interactions; only
-theme preference persists. Production preview intentionally shows the preserved
-foundation screen.
+theme architecture and usage. Open http://127.0.0.1:5173 for Home. The development showcase lives at
+http://127.0.0.1:5173/design-system. Production preview serves the shell at
+http://127.0.0.1:4173.
 
 Run `npm run test:browser` in addition to `npm run verify`. Install the free test
 browser once with `npm exec playwright install chromium`; alternatively use the

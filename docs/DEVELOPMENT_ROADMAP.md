@@ -3,8 +3,8 @@
 - Phase 00: development environment and local repository groundwork completed.
 - Phase 01: technical foundation, temporary web screen, tooling and architecture
   planning. See DEVELOPMENT_STATUS.md for verified completion and limitations.
-- Phase 02: awaiting explicit user approval and a scoped specification. No feature
-  implementation is authorized by this roadmap.
+- Phase 02: approved visual reference and implemented design system.
+- Phase 03: application shell, routing, navigation and Home foundations. See DEVELOPMENT_STATUS.md.
 
 Future candidate work, to be divided into separately approved phases:
 

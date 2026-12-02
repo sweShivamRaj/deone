@@ -148,3 +148,30 @@
 - Translucent/image contrast cannot be proven for arbitrary future compositions; maintain the documented text/surface pairs and retest new combinations.
 - No production auth, backend, database, synchronization, native app, admin portal, production timer engine, paid API or deployment was introduced.
 - Phase 03 is ready for scope review, but is not implemented or authorized. Stop after Phase 02B and await approval.
+
+## Phase 03 — Application shell, navigation and routing
+
+**Complete, 2026-12-02.** Home uses the device date, a time-of-day greeting and
+empty activity, task, goal, recurrence, progress and focus regions. Add Activity
+opens an informational dialog. Fullscreen Timer and Deep Focus have distinct
+idle routes with an exit to Focus. Feature data and timer execution await later
+phases.
+
+The application opens at http://127.0.0.1:5173 and the development showcase at
+http://127.0.0.1:5173/design-system. The web shell uses native browser history,
+central route definitions, contextual titles, route focus, an error boundary
+and the Phase 02B theme provider. Simple tasks are grouped under Activities.
+See [architecture](docs/ARCHITECTURE.md) for the route map, navigation and
+future hosting rewrite requirement. No dependencies were added.
+
+Verification on Windows with installed Chrome:
+
+- Strict TypeScript, ESLint, formatting, seven unit/component tests and the production build passed.
+- All 13 existing showcase browser tests passed at their new URL. All 11 shell browser tests passed after correcting the mobile brand landmark and a Tailwind class collision on the desktop sidebar toggle.
+- Navigation and history were exercised at 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920px. The tested Calendar layout had no horizontal page overflow at those widths.
+- Shell checks covered direct links, refresh, missing routes, immersive navigation, dialog Escape and focus return, date controls and stored theme/sidebar preferences. Home axe scans reported zero violations at 320 and 1440px in Light and Dark.
+- Local production preview rendered Home and the Tracker deep link. The showcase URL rendered the missing-page screen. Production JavaScript contained no showcase navigation or sample Home markers.
+- Production output included 238.18 kB JavaScript (75.09 kB gzip) and 76.97 kB CSS (15.91 kB gzip).
+
+Physical-device safe areas, screen readers, Safari and Firefox still require
+manual verification. This phase is ready for review before Phase 04.

@@ -72,3 +72,32 @@ components stay in apps/web. The six-section showcase is lazy-loaded only in
 development; production preserves the Phase 01 screen. Mock fixtures are isolated
 under showcase/fixtures. No domain, backend or native implementation was added.
 See DESIGN_SYSTEM.md for detailed interfaces, test results and native limitations.
+
+## Phase 03 application shell
+
+The web entry point mounts ThemeProvider and Shell. The shell owns navigation,
+the current page title, initial focus, Add Activity dialog and mobile More sheet.
+Home owns local date selection. Page content has a route-keyed error boundary.
+The head bootstrap resolves theme before paint. Theme and sidebar preferences
+use local browser storage with an in-memory fallback.
+
+The central route list supplies labels and icons. The web router uses anchor
+links, pushState, popstate and React useSyncExternalStore. All routes are static,
+so this adds no dependency. Vite development and preview serve the SPA entry
+on deep links. Future hosting must rewrite application paths to index.html.
+
+| Paths                                              | Access                                    |
+| -------------------------------------------------- | ----------------------------------------- |
+| /, /activities, /tracker, /focus                   | Home and primary navigation               |
+| /calendar, /goals, /analytics, /settings, /profile | Desktop sidebar, tablet rail, mobile More |
+| /focus/timer, /focus/deep                          | Immersive views from Focus                |
+| /design-system                                     | Lazy development showcase                 |
+| Other paths                                        | Missing-page view with a Home link        |
+
+Simple tasks and recurring activities belong to Activities. Goals have a separate
+secondary destination. Below 768px the fixed bottom bar reserves trailing space
+and supports safe-area insets. At 768px the shell uses an icon rail, and at
+1280px it offers a persistent collapsible sidebar. Theme selection is available
+in Settings on every layout. Home uses the device calendar and time of day.
+The Add Activity entry explains creation availability. Immersive routes show idle
+states. Authentication boundaries await the authentication phase.

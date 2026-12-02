@@ -132,10 +132,9 @@ motion and keyboard focus. A native app must implement its own platform adapter.
 
 ## Development-only showcase and verification
 
-Run `npm run dev`, then open http://127.0.0.1:5173. The six sections are Brand &
+Run `npm run dev`, then open http://127.0.0.1:5173/design-system. The six sections are Brand &
 Overview, Foundations, Components, Responsive, Sample Home, and Tokens & Export.
-`import.meta.env.DEV` gates the lazy showcase import. Production retains the
-Phase 01 foundation screen; showcase JavaScript and fixtures are absent from the
+`import.meta.env.DEV` gates the lazy showcase import. Production opens the Phase 03 Home workspace; showcase JavaScript and fixtures are absent from the
 production bundle. Shared styles/assets remain available for future web features.
 
 ```sh
